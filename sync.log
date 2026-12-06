@@ -1,14 +1,6 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 2 new, 2 changed, 0 only here
-  + apps/edrive/batterycontrol.js
-  + kit/tools/test_edrive_battery_control.js
-  ~ apps/edrive/app.json
-  ~ apps/edrive/main.js
+upstream: 0 new, 0 changed, 0 only here
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 4 files
-
-2 files changed here and upstream, took the upstream's:
-  apps/edrive/app.json
-  apps/edrive/main.js
+copied 0 files
