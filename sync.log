@@ -1,26 +1,18 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 9 changed, 0 only here
+upstream: 0 new, 5 changed, 0 only here
   ~ apps/redline/README.md
   ~ apps/redline/app.json
   ~ apps/redline/hud-signals.js
   ~ apps/redline/hud.js
-  ~ apps/redline/main.js
-  ~ kit/runtime/locales/ru.json
-  ~ kit/runtime/locales/ru.tsv
-  ~ kit/tools/test_redline_features.js
   ~ kit/tools/test_redline_hud.js
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 9 files
+copied 5 files
 
-9 files changed here and upstream, took the upstream's:
+5 files changed here and upstream, took the upstream's:
   apps/redline/README.md
   apps/redline/app.json
   apps/redline/hud-signals.js
   apps/redline/hud.js
-  apps/redline/main.js
-  kit/runtime/locales/ru.json
-  kit/runtime/locales/ru.tsv
-  kit/tools/test_redline_features.js
   kit/tools/test_redline_hud.js
