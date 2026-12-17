@@ -1,6 +1,34 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 0 changed, 0 only here
+upstream: 0 new, 13 changed, 0 only here
+  ~ apps/ambient_config/app.json
+  ~ apps/ambient_config/main.js
+  ~ apps/ambient_config/strobe.js
+  ~ apps/redline/README.md
+  ~ apps/redline/app.json
+  ~ apps/redline/hud-signals.js
+  ~ apps/redline/hud.js
+  ~ apps/redline/main.js
+  ~ apps/service/app.json
+  ~ apps/service/main.js
+  ~ kit/tools/test_ambient_strobe.js
+  ~ kit/tools/test_redline_features.js
+  ~ kit/tools/test_redline_hud.js
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 0 files
+copied 13 files
+
+13 files changed here and upstream, took the upstream's:
+  apps/ambient_config/app.json
+  apps/ambient_config/main.js
+  apps/ambient_config/strobe.js
+  apps/redline/README.md
+  apps/redline/app.json
+  apps/redline/hud-signals.js
+  apps/redline/hud.js
+  apps/redline/main.js
+  apps/service/app.json
+  apps/service/main.js
+  kit/tools/test_ambient_strobe.js
+  kit/tools/test_redline_features.js
+  kit/tools/test_redline_hud.js
