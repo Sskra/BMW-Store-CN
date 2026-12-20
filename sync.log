@@ -1,24 +1,28 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 8 changed, 0 only here
-  ~ apps/ambient_config/app.json
-  ~ apps/ambient_config/lights.js
-  ~ apps/ambient_config/lin.js
-  ~ apps/ambient_config/main.js
-  ~ apps/car_vitals/app.json
-  ~ apps/car_vitals/main.js
-  ~ kit/tools/test_ambient_rgb.js
-  ~ kit/tools/test_car_vitals.js
+upstream: 0 new, 10 changed, 0 only here
+  ~ apps/redline/README.md
+  ~ apps/redline/app.json
+  ~ apps/redline/hud-draw.js
+  ~ apps/redline/hud-m.js
+  ~ apps/redline/hud-signals.js
+  ~ apps/redline/hud.js
+  ~ apps/redline/main.js
+  ~ kit/tools/test_redline_features.js
+  ~ kit/tools/test_redline_hud.js
+  ~ kit/tools/test_redline_hud_nav.js
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 8 files
+copied 10 files
 
-8 files changed here and upstream, took the upstream's:
-  apps/ambient_config/app.json
-  apps/ambient_config/lights.js
-  apps/ambient_config/lin.js
-  apps/ambient_config/main.js
-  apps/car_vitals/app.json
-  apps/car_vitals/main.js
-  kit/tools/test_ambient_rgb.js
-  kit/tools/test_car_vitals.js
+10 files changed here and upstream, took the upstream's:
+  apps/redline/README.md
+  apps/redline/app.json
+  apps/redline/hud-draw.js
+  apps/redline/hud-m.js
+  apps/redline/hud-signals.js
+  apps/redline/hud.js
+  apps/redline/main.js
+  kit/tools/test_redline_features.js
+  kit/tools/test_redline_hud.js
+  kit/tools/test_redline_hud_nav.js
