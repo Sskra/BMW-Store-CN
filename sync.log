@@ -1,53 +1,36 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 5 new, 20 changed, 0 only here
-  + apps/redline/m-layout.js
-  + apps/redline/m-mode.js
-  + apps/redline/m-studio.js
-  + apps/redline/m-tach.js
-  + kit/tools/test_redline_m_mode.js
-  ~ apps/live_adjustments/README.md
-  ~ apps/live_adjustments/app.json
-  ~ apps/live_adjustments/auto.js
-  ~ apps/live_adjustments/cancel_hold.js
-  ~ apps/live_adjustments/main.js
-  ~ apps/live_adjustments/ui.js
+upstream: 0 new, 14 changed, 0 only here
+  ~ apps/ambient_config/app.json
+  ~ apps/ambient_config/main.js
   ~ apps/redline/README.md
   ~ apps/redline/app.json
+  ~ apps/redline/hud-signals.js
   ~ apps/redline/hud.js
   ~ apps/redline/main.js
-  ~ kit/runtime/locales/es.json
-  ~ kit/runtime/locales/ko.json
-  ~ kit/runtime/locales/ru.json
-  ~ kit/runtime/locales/zh-CN.json
-  ~ kit/runtime/locales/zh-TW.json
-  ~ kit/tools/test_live_adjustments.js
-  ~ kit/tools/test_live_adjustments_exhaust.js
+  ~ kit/runtime/locales/es.tsv
+  ~ kit/runtime/locales/ko.tsv
+  ~ kit/runtime/locales/ru.tsv
+  ~ kit/runtime/locales/zh-CN.tsv
+  ~ kit/runtime/locales/zh-TW.tsv
   ~ kit/tools/test_redline_features.js
   ~ kit/tools/test_redline_hud.js
-  ~ kit/tools/test_redline_iat.js
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 25 files
+copied 14 files
 
-20 files changed here and upstream, took the upstream's:
-  apps/live_adjustments/README.md
-  apps/live_adjustments/app.json
-  apps/live_adjustments/auto.js
-  apps/live_adjustments/cancel_hold.js
-  apps/live_adjustments/main.js
-  apps/live_adjustments/ui.js
+14 files changed here and upstream, took the upstream's:
+  apps/ambient_config/app.json
+  apps/ambient_config/main.js
   apps/redline/README.md
   apps/redline/app.json
+  apps/redline/hud-signals.js
   apps/redline/hud.js
   apps/redline/main.js
-  kit/runtime/locales/es.json
-  kit/runtime/locales/ko.json
-  kit/runtime/locales/ru.json
-  kit/runtime/locales/zh-CN.json
-  kit/runtime/locales/zh-TW.json
-  kit/tools/test_live_adjustments.js
-  kit/tools/test_live_adjustments_exhaust.js
+  kit/runtime/locales/es.tsv
+  kit/runtime/locales/ko.tsv
+  kit/runtime/locales/ru.tsv
+  kit/runtime/locales/zh-CN.tsv
+  kit/runtime/locales/zh-TW.tsv
   kit/tools/test_redline_features.js
   kit/tools/test_redline_hud.js
-  kit/tools/test_redline_iat.js
