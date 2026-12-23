@@ -1,6 +1,25 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 0 changed, 0 only here
+upstream: 3 new, 7 changed, 0 only here
+  + apps/live_data/direct.js
+  + apps/live_data/logger.js
+  + kit/tools/test_live_log.js
+  ~ apps/live_data/README.md
+  ~ apps/live_data/app.json
+  ~ apps/live_data/main.js
+  ~ kit/runtime/locales/ko.json
+  ~ kit/runtime/locales/ko.tsv
+  ~ kit/runtime/readonly-diag.js
+  ~ kit/tools/test_twin_dme.js
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 0 files
+copied 10 files
+
+7 files changed here and upstream, took the upstream's:
+  apps/live_data/README.md
+  apps/live_data/app.json
+  apps/live_data/main.js
+  kit/runtime/locales/ko.json
+  kit/runtime/locales/ko.tsv
+  kit/runtime/readonly-diag.js
+  kit/tools/test_twin_dme.js
