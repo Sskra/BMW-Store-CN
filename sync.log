@@ -1,58 +1,6 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 18 new, 16 changed, 0 only here
-  + apps/dtc_scanner/ignored.js
-  + apps/flex_fuel/LICENSE
-  + apps/flex_fuel/README.md
-  + apps/flex_fuel/app.json
-  + apps/flex_fuel/blend.js
-  + apps/flex_fuel/bm3_blocks.js
-  + apps/flex_fuel/bm3_ram.js
-  + apps/flex_fuel/bm3find.js
-  + apps/flex_fuel/ethanol.js
-  + apps/flex_fuel/history.js
-  + apps/flex_fuel/icon.png
-  + apps/flex_fuel/main.js
-  + apps/flex_fuel/position.js
-  + apps/flex_fuel/pullguard.js
-  + apps/flex_fuel/sendcheck.js
-  + apps/flex_fuel/stations.js
-  + apps/flex_fuel/tank.js
-  + kit/tools/test_flex_fuel.js
-  ~ apps/ambient_config/app.json
-  ~ apps/ambient_config/lights.js
-  ~ apps/ambient_config/main.js
-  ~ apps/ambient_config/strobe.js
-  ~ apps/dtc_scanner/app.json
-  ~ apps/dtc_scanner/main.js
-  ~ apps/redline/app.json
-  ~ apps/redline/hud-signals.js
-  ~ apps/redline/hud.js
-  ~ apps/redline/main.js
-  ~ kit/runtime/readonly-diag.js
-  ~ kit/tools/test_ambient_rgb.js
-  ~ kit/tools/test_ambient_strobe.js
-  ~ kit/tools/test_dtc_texts.js
-  ~ kit/tools/test_redline_features.js
-  ~ kit/tools/test_redline_hud.js
+upstream: 0 new, 0 changed, 0 only here
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 34 files
-
-16 files changed here and upstream, took the upstream's:
-  apps/ambient_config/app.json
-  apps/ambient_config/lights.js
-  apps/ambient_config/main.js
-  apps/ambient_config/strobe.js
-  apps/dtc_scanner/app.json
-  apps/dtc_scanner/main.js
-  apps/redline/app.json
-  apps/redline/hud-signals.js
-  apps/redline/hud.js
-  apps/redline/main.js
-  kit/runtime/readonly-diag.js
-  kit/tools/test_ambient_rgb.js
-  kit/tools/test_ambient_strobe.js
-  kit/tools/test_dtc_texts.js
-  kit/tools/test_redline_features.js
-  kit/tools/test_redline_hud.js
+copied 0 files
