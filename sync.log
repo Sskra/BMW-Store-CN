@@ -1,6 +1,108 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 0 changed, 0 only here
+upstream: 17 new, 41 changed, 1 only here
+  + apps/live_adjustments/NOTICE
+  + apps/live_adjustments/car.pics
+  + apps/live_adjustments/datalog.js
+  + apps/live_adjustments/jpeg.js
+  + apps/live_adjustments/logger.js
+  + apps/live_adjustments/logpage.js
+  + apps/live_adjustments/look.js
+  + apps/live_adjustments/meter.js
+  + apps/live_adjustments/motion.js
+  + apps/live_adjustments/names.js
+  + apps/live_adjustments/phonelog.js
+  + apps/live_adjustments/pics.js
+  + apps/live_data/watches.js
+  + kit/tools/test_car_need.js
+  + kit/tools/test_engine_config.js
+  + kit/tools/test_live_data_start.js
+  + kit/tools/test_live_data_watches.js
+  ~ apps/dtc_scanner/app.json
+  ~ apps/dtc_scanner/ignored.js
+  ~ apps/live_adjustments/README.md
+  ~ apps/live_adjustments/app.json
+  ~ apps/live_adjustments/main.js
+  ~ apps/live_adjustments/tune.js
+  ~ apps/live_adjustments/ui.js
+  ~ apps/live_adjustments/xdrive_live.js
+  ~ apps/live_data/README.md
+  ~ apps/live_data/app.json
+  ~ apps/live_data/main.js
+  ~ apps/live_data/signals.js
+  ~ apps/redline/app.json
+  ~ apps/redline/hud-signals.js
+  ~ kit/runtime/canvas.js
+  ~ kit/runtime/car.js
+  ~ kit/runtime/display.js
+  ~ kit/runtime/locales/es.json
+  ~ kit/runtime/locales/es.tsv
+  ~ kit/runtime/locales/ko.json
+  ~ kit/runtime/locales/ko.tsv
+  ~ kit/runtime/locales/ru.json
+  ~ kit/runtime/locales/ru.tsv
+  ~ kit/runtime/locales/zh-CN.json
+  ~ kit/runtime/locales/zh-CN.tsv
+  ~ kit/runtime/locales/zh-TW.json
+  ~ kit/runtime/locales/zh-TW.tsv
+  ~ kit/runtime/mgu.js
+  ~ kit/runtime/qr.js
+  ~ kit/runtime/record.js
+  ~ kit/runtime/renderd.js
+  ~ kit/tools/build.py
+  ~ kit/tools/test_diag_replies.js
+  ~ kit/tools/test_dtc_texts.js
+  ~ kit/tools/test_live_adjustments.js
+  ~ kit/tools/test_live_adjustments_exhaust.js
+  ~ kit/tools/test_live_data.js
+  ~ kit/tools/test_panic.js
+  ~ kit/tools/test_redline_hud.js
+  ~ kit/tools/test_xdrive_live.js
+  ~ kit/tools/test_zh.js
+  - apps/live_adjustments/muffler_img.js (kept: this repository only)
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 0 files
+copied 58 files
+
+41 files changed here and upstream, took the upstream's:
+  apps/dtc_scanner/app.json
+  apps/dtc_scanner/ignored.js
+  apps/live_adjustments/README.md
+  apps/live_adjustments/app.json
+  apps/live_adjustments/main.js
+  apps/live_adjustments/tune.js
+  apps/live_adjustments/ui.js
+  apps/live_adjustments/xdrive_live.js
+  apps/live_data/README.md
+  apps/live_data/app.json
+  apps/live_data/main.js
+  apps/live_data/signals.js
+  apps/redline/app.json
+  apps/redline/hud-signals.js
+  kit/runtime/canvas.js
+  kit/runtime/car.js
+  kit/runtime/display.js
+  kit/runtime/locales/es.json
+  kit/runtime/locales/es.tsv
+  kit/runtime/locales/ko.json
+  kit/runtime/locales/ko.tsv
+  kit/runtime/locales/ru.json
+  kit/runtime/locales/ru.tsv
+  kit/runtime/locales/zh-CN.json
+  kit/runtime/locales/zh-CN.tsv
+  kit/runtime/locales/zh-TW.json
+  kit/runtime/locales/zh-TW.tsv
+  kit/runtime/mgu.js
+  kit/runtime/qr.js
+  kit/runtime/record.js
+  kit/runtime/renderd.js
+  kit/tools/build.py
+  kit/tools/test_diag_replies.js
+  kit/tools/test_dtc_texts.js
+  kit/tools/test_live_adjustments.js
+  kit/tools/test_live_adjustments_exhaust.js
+  kit/tools/test_live_data.js
+  kit/tools/test_panic.js
+  kit/tools/test_redline_hud.js
+  kit/tools/test_xdrive_live.js
+  kit/tools/test_zh.js
