@@ -1,10 +1,6 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 1 changed, 0 only here
-  ~ kit/tools/make_gif.sh
+upstream: 0 new, 0 changed, 0 only here
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 1 files
-
-1 files changed here and upstream, took the upstream's:
-  kit/tools/make_gif.sh
+copied 0 files
