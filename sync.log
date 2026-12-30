@@ -1,23 +1,7 @@
 fetching https://codeload.github.com/cauliflowermossgrape/idrive7-apps/tar.gz/refs/heads/main
-upstream: 0 new, 7 changed, 1 only here
-  ~ apps/ambient_config/app.json
-  ~ apps/car_vitals/app.json
-  ~ apps/edrive/app.json
-  ~ kit/runtime/diag.js
-  ~ kit/runtime/signals.js
-  ~ kit/tools/test_diag_sleep_guard.js
-  ~ kit/tools/test_signals_poll.js
+upstream: 0 new, 0 changed, 1 only here
   - apps/live_adjustments/muffler_img.js (kept: this repository only)
 kept as they are here: mgu-repo.json
 our change kept in: kit/tools/localize.py
 
-copied 7 files
-
-7 files changed here and upstream, took the upstream's:
-  apps/ambient_config/app.json
-  apps/car_vitals/app.json
-  apps/edrive/app.json
-  kit/runtime/diag.js
-  kit/runtime/signals.js
-  kit/tools/test_diag_sleep_guard.js
-  kit/tools/test_signals_poll.js
+copied 0 files
