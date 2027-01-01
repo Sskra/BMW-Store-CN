@@ -140,6 +140,7 @@ const hasQ = (texts) => texts.some((x) => {
     assert(has(t, 'Engine oil') && has(t, 'Brake fluid'), 'the HMI items stay: ' + t.join(' | '));
     // UDS-only records (unverified for the car) stay off the list since Service 1.4.21; still on Diagnostics
     assert(!has(t, 'Particulate filter (OPF/DPF) [UDS]') && !t.includes('UDS / UNVERIFIED'), 'a DME-only record is not listed: ' + t.join(' | '));
+    assert(t.some((x) => x.indexOf('UDS candidate: KOMBI, counter 3, availability 83') === 0), 'the chosen item\'s own record in a line: ' + t.join(' | '));
     s.tab(7);    // Diagnostics: after Service, Engine and the own pages (Intervals, Wheels, Battery, Garage, How it works)
     t = await s.render();
     for (const want of ['KOMBI [0x60] 22 1001: ok', '0x01 Engine oil', 'remaining=27510 km; due=06/2028; status=OK',

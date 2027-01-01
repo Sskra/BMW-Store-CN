@@ -218,6 +218,7 @@ const KOMBI = 'de.bmw.infotainment.KombiIF', CDS = 'de.bmw.infotainment.vehicle.
     await wait(300);
     x = await a.draw();
     ok(reads > 0 && /12\.48/.test(x) && /WEAK/i.test(x) && !/DEMO/i.test(x), 'Battery: the voltage read while the page shows, the resting value on its scale');
+    ok(/A little low after standing/.test(x) && !/undefined/.test(x), 'Battery: what the resting value means');
     let before = reads;
     x = await a.page(P.Garage);
     await wait(1300);

@@ -4,19 +4,25 @@ Live tweaks over the head unit's own diagnostic link (InternalTasu, DME `0x12`),
 each. Opening the app only reads; a command leaves only on a button press (or, with Drive
 mode chosen on the Exhaust Flap tab, on a driving mode change).
 
-Every page has its choices on the left and the car on the right; the top right corner stays free for the HMI's
-time and status icons. The files:
+*Settings > App theme* picks how it looks; the features, settings and commands are the same in both:
+
+- **Classic** (default): each tab with its big state word and the buttons under it.
+- **Modern**: the choices on the left and the car on the right; the top right corner stays free for the HMI's
+  time and status icons.
+
+The files:
 
 | | |
 |---|---|
-| `ui.js` | the pages: which rows each has, what a press runs, the line with the DME's answer |
-| `look.js` | how it all looks: rows, buttons, tiles, the car, its light, valves and flames |
+| `ui_classic.js`, `logpage_classic.js`, `muffler_img.js` | the Classic theme's pages and the Data Log's |
+| `ui.js` | the Modern theme's pages: which rows each has, what a press runs, the line with the DME's answer |
+| `look.js` | how Modern looks: rows, buttons, tiles, the car, its light, valves and flames |
 | `motion.js` | what moves, by the clock. With nothing moving the page is drawn a few times a second only |
 | `pics.js`, `car.pics`, `jpeg.js` | the pictures, unpacked when a page first draws them |
 | `names.js` | names of your own for the maps and burble slots (*Edit names*) |
 | `datalog.js`, `logpage.js`, `meter.js`, `logger.js`, `phonelog.js` | the Data Log |
 
-Settings: *Car colour* (five) and *Car animations* (off: the pages change without movement).
+Settings of the Modern theme: *Car colour* (five) and *Car animations* (off: the pages change without movement).
 
 **The car** is "2021 BMW M3 (G80)" by [twr422](https://sketchfab.com/3d-models/2021-bmw-m3-g80-f153f11578314facb9f03ff96b3eed7a),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rendered to pictures; colour changed, BMW logo removed. The app
@@ -41,7 +47,7 @@ A DME that answers `conditions not correct` (NRC `22`) has the command but does 
 moment: the tab says the engine refuses it right now, and *Hold* asks again. The controlled flap's
 refusal is named only by a DME that has it.
 
-The tab shows the car's four tailpipes, the valves turning in the outer two, and four rows:
+The tab shows the exhaust with its flap (Modern: the car's four tailpipes, the valves turning in the outer two), and four buttons:
 
 | Button | What it does |
 |---|---|
@@ -80,8 +86,8 @@ command — and no extra tab appears. Code: `tune.js`.
 | Tab | BM3 | MHD | MG Flasher |
 |---|---|---|---|
 | Exhaust Flap | BMW's job, as without a tune | `2F 02 <0 OEM, 1 open, 2 closed>`, read back; BMW's job when the DME doesn't have it | BMW's job |
-| Engine Map | maps 1–4, memory write, confirmed by read-back | `2F 01 <map-1>`, accepted on the DME's echo, read back; each map's fuel and power, or the tune's name | slots 0–4, `2E 69 45` |
-| Burbles | aggression 0–12 in 0.5 steps, read-back, Off | — | slots 0–5, `2E 69 46` |
+| Engine Map | maps 1–4, memory write, confirmed by read-back where the DME allows it | `2F 01 <map-1>`, accepted on the DME's echo, read back; each map's fuel and power, or the tune's name | slots 0–4, `2E 69 45` |
+| Burbles | aggression 0–12 in 0.5 steps, read-back where the DME allows it, Off | — | slots 0–5, `2E 69 46` |
 | Active Sound | ASD on / off (`2E 5FFD 00` / `01`), accepted, not read back | — | — |
 | Max Cooling | — | `2F 03 01` / `2F 03 00`, accepted on the echo; **On only with the engine running** (live engine speed over 500 rpm, demo data never counts); Off always | `2E 69 47 01` / `00`, On only with the engine running |
 | Valet | — | — | `2E 69 4A 01` / `00`, less power |
@@ -89,7 +95,12 @@ command — and no extra tab appears. Code: `tune.js`.
 **BM3** (this replaces the separate BM3 Live app; `bm3_protocol.js`, `bm3_profiles.js`): when
 BM3 is picked, the app reads the CustomROM marker and it must match a known ROM profile in
 `bm3_profiles.js`. Unknown ROMs are rejected and no memory is written. `config.bm3MarkerAddress`
-in `app.json` is the firmware-dependent marker location (limited validation). The profiles
+in `app.json` is the firmware-dependent marker location (limited validation). Some CustomROMs refuse to have it read
+(`2C`: NRC 33, `23`: NRC 10). The ROM then comes from the calibration's info text (`31 01 02 05` and the calibration's
+entry of `22 F1 01`), which holds the marker too, and after that everything is asked again as tester `F4`, as
+bootmod3's own app does. A map or burbles read or write refused to the head unit is sent again as `F4` in the same way; a
+change the DME takes but doesn't let be read back shows as *accepted*, not *confirmed*. **The info text and `F4` have
+not been seen working with BM3 on a car yet.** The log says which way worked. The profiles
 hold only ROM identifiers and address / scale metadata, no tune contents. This app is
 independent of and unaffiliated with bootmod3.
 

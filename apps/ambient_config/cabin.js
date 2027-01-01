@@ -1,6 +1,6 @@
 'use strict';
 /**
- * cabin.js - the key to the car's picture (carview.js draws the car):
+ * cabin.js - the key to the car's picture in the classic theme (carplan.js draws the car):
  *
  *   legendMark(cv, part, x, y, rgb)   an upper light's line, a lower light's pill
  */

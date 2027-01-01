@@ -17,6 +17,18 @@ coded, reset or actuated.
 | **Units** | *Scan units* asks every control unit at once for its type (UDS `22 F1 50`). A unit's page has its identification (VIN, part, hardware and software numbers: ISO 14229 `22 F1xx`), the engine unit's also the OBD-II data it supports (SAE J1979 service 01 and 09), and every identifier its catalog lists except the curated built-in battery/converter values reserved for Energy. Full local catalogs retain their normal unit-page and *Read all* behavior. *Read all* asks each one once and keeps what answered in `data/scan-<address>.json`. |
 | **Hunter** | A developer tab, shown only with *Settings > Advanced settings > Signal Hunter tab (developer)*: which value moves when you do something in the car. *Mark before*, then open a door, switch the A/C or press a button, and *What changed* lists every value the car sent differently since, before and now, with how often and a trace. *Live* shows what is moving right now, *Found* the values you labelled (*Label it*, the label chosen in Settings), *Playback* a saved window (*Save window*: by default 20 s before and 10 s after) step by step, *How it works* the same in words. It listens, read only, to every status field the apps in this repo declare (`hunter_fields.js`, written by `kit/tools/gen_signal_hunter.js`): what the car already sends the head unit, not raw CAN. Nothing is sent to the car. It listens only while the setting is on and a Hunter page is on screen (never in the background or for the widget); labels and windows are kept in `data/hunter/`. Noise (values that flap in the first 10 quiet seconds, counters, checksums and clocks by name) is learned and hidden. |
 
+*Settings > App theme* picks how the app looks. *Classic* (the default) is described above. *Modern* shows the same
+data with larger gauges and shorter lists:
+
+- **Gauges**: *Screen 1*, *Screen 2* and *+* are over the gauges. The sheet for a gauge's value has the groups on the
+  left (*Most used* first) and their values on the right; *Layout* shows the layouts as pictures and removes a screen.
+- **Trips**: the periods are on the left, with *Compare* for all of them in one table. The consumption counts the fuel
+  burned at 5 km/h or more; *With standing* is the one over all the fuel, as in Classic and in a log.
+- **Engine**: *Overview* with nine values large, then a group at a time.
+- **Battery** (Classic: Engine, Energy), **Log**, **Car signals** and **Control units** are switched on in *Settings >
+  More pages and data*. A page that is off asks nothing and is not subscribed to (a log that is still running keeps its
+  page). *All engine values* there adds the seldom used ones to the Engine page and to the list for a gauge.
+
 **This drive's misfires and knocks** (issues #327, #344). *Misfires this drive* (per cylinder, and all
 cylinders on one gauge) first asks the engine unit's own count: its OBD misfire monitor per cylinder
 (service 06, monitor A2 = cylinder 1 .., test 0C = this driving cycle; or the same as UDS `22 F6A2` ..),

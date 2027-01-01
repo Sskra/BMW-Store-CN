@@ -13,6 +13,7 @@
  * One set of watches serves all three: the odometer, tank and range (KombiIF statusRangeTankStatus, as Live Data
  * reads it), rpm, oil temperature and the 12 V charge (CDS), speed (Vehicle2), braking (CDS2), torque (FES), and
  * whether the car is locked and left (VehicleCondition).
+ * All of it always, whether or not a page shows it: no drive, refuel, milestone or engine start is missed.
  * The background asks no control unit anything: no diagnostic link here. The 12 V voltage is read with UDS only
  * while the Battery page shows (battery_read.js, over the page's read-only link in main.js), and those readings come
  * in through state.volt(); a start without the page open is kept from the broadcast signals alone.

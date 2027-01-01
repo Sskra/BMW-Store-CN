@@ -71,7 +71,7 @@ async function poll(w) { w.busy = false; w._poll(); await sleep(15); }
 
     // 4. the Tach page asks only while it shows, never in the demo (main.js)
     const main = fs.readFileSync(path.join(TH.ROOT, 'apps', 'redline', 'main.js'), 'utf8');
-    ok(main.includes("((page === 0 && ui.isVisible('MAIN')) || (hud && hud.wantsIntake())) && !car.data().demo"),
+    ok(main.includes("((page === 'tach' && showsIntake() && ui.isVisible('MAIN')) || (hud && hud.wantsIntake())) && !car.data().demo"),
         'intake air is read only for the Tach page or an active M readout outside demo mode');
     ok(/\['Coolant', d\.coolant/.test(main) && /\['IAT', air/.test(main) && !/'Water'/.test(main), 'Tach: Oil, Coolant, IAT (no "Water")');
 

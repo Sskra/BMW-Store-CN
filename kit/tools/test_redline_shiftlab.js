@@ -13,7 +13,7 @@ const { Recorder } = require(path.join(KIT, 'record'));
 const themes = require(path.join(KIT, 'themes'));
 const { ShiftLog, perGear, pullCurves, pct, MAX } = require(path.join(APP, 'shiftlab'));
 const { KickLog, byMode, byBand, bandOf, torqueAt } = require(path.join(APP, 'kickdown'));
-const Pages = require(path.join(APP, 'shiftpages'));
+const Pages = require(path.join(APP, 'shiftpages_classic'));
 const shiftDemo = require(path.join(APP, 'shiftdemo'));
 
 const tally = TH.counter(), ok = tally.ok;
@@ -182,7 +182,7 @@ ok(Pages.PAGES.length === 4 && Pages.WHICH.length === 4, 'four pages after HUD l
 // main.js: fed in the live branch of the sample loop (never the demo drive), the tabs and the setting
 const src = fs.readFileSync(path.join(APP, 'main.js'), 'utf8');
 ok(/if \(!car\.data\(\)\.demo\) \{[\s\S]{0,800}feedLab\(d, t, tq\);/.test(src), 'main.js feeds the shift timing from live data only');
-ok(/concat\(ShiftPages\.PAGES\)/.test(src) && /const PAGES = 4 \+ ShiftPages\.PAGES\.length;/.test(src), 'main.js: the four tabs after HUD looks');
+ok(/concat\(ShiftClassic\.PAGES\)/.test(src) && /concat\(ShiftClassic\.WHICH\)/.test(src), 'main.js: the four tabs after HUD looks');
 ok(/writeAtomic\(LAB_FILE/.test(src), 'main.js: shiftlab.json written whole (temp file and rename)');
 ok(/!lab\.changed && !kick\.changed && Date\.now\(\) - labSavedAt < LAB_PULL_MS/.test(src) && /LAB_PULL_MS = 5 \* 60000/.test(src), 'main.js: the pull alone saved every 5 minutes, a shift or kick within 30 s');
 ok(/known: \(g\) => shiftMap\.ratio\(g\)/.test(src) && /new KickLog\(\{ fullTorque \}\)/.test(src), 'main.js: the shift map\'s ratios and full-load torque');

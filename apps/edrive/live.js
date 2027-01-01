@@ -29,6 +29,7 @@ const fs = require('fs');
 const path = require('path');
 const { ScaledCanvas, withAlpha } = require('./kit/canvas');
 const G = require('./kit/gauges');
+const { modern } = require('./kit/design');
 const { hex } = require('./kit/diag');
 const { t: translate, plural } = require('./kit/i18n');
 const { FastKw } = require('./fastkw');
@@ -772,7 +773,7 @@ module.exports = function live(ctx, sh) {
         const ticks = [];
         for (let v = -Math.floor(inMax / 20) * 20; v <= outMax; v += 20) ticks.push(v);
         G.bar(cv, t, x, y, w, head ? 92 : 60, {
-            head: !!head, label: head && head.label, unit: 'kW', text: head && head.pw.text, valueColor: head && head.pw.col,
+            head: !!head, thick: modern() && head ? 34 : 24, label: head && head.label, unit: 'kW', text: head && head.pw.text, valueColor: head && head.pw.col,
             value: kw, min: -inMax, max: outMax, origin: 0, ramp: 'hot', negColor: GO, smooth: 22, ticks,
             labels: [
                 { value: -inMax, text: (inLim ? 'Regen max ' : '') + '-' + lbl(inMax), color: inLim ? GO : null, align: 'left' },
@@ -797,7 +798,7 @@ module.exports = function live(ctx, sh) {
             const xa = Math.max(x, X(ts)), xb = Math.min(x + w, X(next));
             if (xb <= x || xb - xa < 0.5) continue;
             const hh = G.clamp(v / (v > 0 ? top : bottom), -1, 1) * (v > 0 ? y0 - y : y + h - y0);
-            cv.fillRect(xa, v > 0 ? y0 - hh : y0, xb - xa, Math.abs(hh), v > 0 ? withAlpha(t.text, 0.75) : withAlpha(GO, 0.85));
+            cv.fillRect(xa, v > 0 ? y0 - hh : y0, xb - xa, Math.abs(hh), v > 0 ? (modern() ? withAlpha(G.hue(t), 0.85) : withAlpha(t.text, 0.75)) : withAlpha(GO, 0.85));
         }
         cv.noclip();
         cv.text(secs >= 120 ? Math.round(secs / 60) + ' min ago' : secs + ' s ago', x, y + h + 22, 16, t.dim);
@@ -857,9 +858,10 @@ module.exports = function live(ctx, sh) {
             cv.text(v, hx, 148, 32, c, { font: 'bold' });
             if (sub) cv.text(sub, hx, 172, 16, t.dim);
         };
+        const high = modern() ? t.text : t.accent2 || t.text;      // the highest cell
         if (hasV || !cs) {
             head(x + 24, 'Lowest', hasV ? G.fmt(cvv.min, 3) + ' V' : '--', t.warn, cvv && cvv.minAt ? translate('cell') + ' ' + cvv.minAt : '');
-            head(x + 234, 'Highest', hasV ? G.fmt(cvv.max, 3) + ' V' : '--', t.accent2 || t.text, cvv && cvv.maxAt ? translate('cell') + ' ' + cvv.maxAt : '');
+            head(x + 234, 'Highest', hasV ? G.fmt(cvv.max, 3) + ' V' : '--', high, cvv && cvv.maxAt ? translate('cell') + ' ' + cvv.maxAt : '');
             head(x + 444, 'Spread', G.isNum(spread) ? G.fmt(spread, 0) + ' mV' : '--', scol,
                 G.isNum(spread) ? (spread > 100 ? 'out of balance' : spread > 50 ? 'high (normal under load)' : 'well balanced') : '');
         } else {
@@ -886,7 +888,7 @@ module.exports = function live(ctx, sh) {
             cv.fillRect(x0, Math.round(Y(cvv.avg)), bw0, 1, withAlpha(t.text, 0.5));
             cells.forEach((v, i) => {
                 if (!G.isNum(v)) return;
-                const c = i + 1 === cvv.minAt ? t.warn : i + 1 === cvv.maxAt ? (t.accent2 || t.text) : withAlpha(t.text, 0.7);
+                const c = i + 1 === cvv.minAt ? t.warn : i + 1 === cvv.maxAt ? high : modern() ? withAlpha(G.hue(t), 0.62) : withAlpha(t.text, 0.7);
                 cv.fillRect(x0 + i * bw + 1, Y(v), Math.max(1, bw - 2), base - Y(v), c);
             });
             for (let i = 0; i < n; i += 12) cv.text(String(i + 1), x0 + i * bw + bw / 2, base + 22, 14, t.dim, { align: 'center' });
@@ -909,12 +911,13 @@ module.exports = function live(ctx, sh) {
         } else cv.text(settings.get('diagPage') ? 'no reading - see Diagnostics' : 'no reading yet', x + w / 2, 300 + Math.round(ex / 2), 24, t.dim, { align: 'center' });
     }
 
-    /** This drive: energy used, regen, net; what it went to (driving vs. climate); in the battery; the foot lines. */
+    /** This drive's energy (kWh): out, regen, climate... */
+    const tripNow = (d) => (d.demo ? { out: 2.84, regen: 0.61, charged: 0, climate: 0.48, peakOut: 61, peakIn: 24, since: Date.now() - 23 * 60000 } : trip);
+    /** The classic theme's panel This drive: energy used, regen, net; what it went to (driving vs. climate); in the battery; the foot lines. */
     function renderTrip(cv, t, d, x, y0, w, h, foot, inBattery) {
         const ex = G.panel(cv, t, x, y0, w, h, 'This drive').h - Math.round(h);
         renderTripTall(cv, t, d, x, y0, w, h, foot, inBattery, ex);
     }
-    const tripNow = (d) => (d.demo ? { out: 2.84, regen: 0.61, charged: 0, climate: 0.48, peakOut: 61, peakIn: 24, since: Date.now() - 23 * 60000 } : trip);
     function renderTripTall(cv, t, d, x, y0, w, h, foot, inBattery, ex) {
         // room below the page (ex): the parts spread down, the foot at the bottom
         const tp = tripNow(d), r = x + w - 24, e1 = Math.round(ex / 3), e2 = Math.round(ex * 2 / 3);
@@ -950,7 +953,6 @@ module.exports = function live(ctx, sh) {
         });
         (foot || []).forEach(([txt, col], i) => cv.text(txt, x + 24, y0 + 412 + ex + i * 30, 20, col || t.dim, { font: 'bold', spacing: 0.3 }));
     }
-
     function renderUnit(cv, t, d) {
         G.panel(cv, t, 24, 44, 1552, 468, 'Battery unit (UDS)');
         const link = diag.p ? (diag.available ? 'link up' : 'link down') : 'no link (' + (diag.error || 'not started') + ')';
@@ -1129,6 +1131,7 @@ module.exports = function live(ctx, sh) {
         NAMES: { battery: 'Battery', unit: 'Battery unit', scan: 'Scan' },
         /** This drive (energy used, regen, net, split, peaks) into a panel at x, y, w, h. */
         drawTrip(cv, t, x, y, w, h, foot, inBattery) { drawn(); renderTrip(cv, t, data(), x, y, w, h, foot, inBattery); },
+        trip: () => tripNow(data()),
         /** The Battery page's power panel (kW, bar, the last two minutes) at x, y, w, h. */
         drawPower(cv, t, x, y, w, h) { drawn(); renderPowerPanel(cv, t, data(), x, y, w, h); },
         /** "Battery power now" as the Range page's Full bar: label and kW, the bar (regen left, use right), 92 high from y. */
